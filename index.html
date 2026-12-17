@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coffee water lab</title>
+<meta name="description" content="Coffee water recipe calculator: grams of Epsom salt and bicarbonate for espresso and filter water, with expected TDS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coffee water">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0ea5e9">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2f3;--sf:#fff;--ink:#15262c;--mu:#566a71;--ln:#cbd8db;--fil:#16788a;--esp:#8b4a28;--fil-rgb:22,120,138;--esp-rgb:139,74,40;--on:#fff;--okbg:#e3f1ea;--ok:#1d6b45;--wbg:#fbefd5;--w:#855000;--bbg:#f9e0dd;--b:#9b2a20;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1f;--sf:#142830;--ink:#e6f0f2;--mu:#9fb5bb;--ln:#26414a;--fil:#4fb3c6;--esp:#d58b5e;--fil-rgb:79,179,198;--esp-rgb:213,139,94;--on:#0d1a1f;--okbg:#14352a;--ok:#7fd1a4;--wbg:#3a2d10;--w:#f0c36a;--bbg:#3d1b18;--b:#f19a92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a1f;--sf:#142830;--ink:#e6f0f2;--mu:#9fb5bb;--ln:#26414a;--fil:#4fb3c6;--esp:#d58b5e;--fil-rgb:79,179,198;--esp-rgb:213,139,94;--on:#0d1a1f;--okbg:#14352a;--ok:#7fd1a4;--wbg:#3a2d10;--w:#f0c36a;--bbg:#3d1b18;--b:#f19a92;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.num,b{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 18px}
+h1{margin:0 0 8px;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.lede{margin:0;max-width:60ch;color:var(--mu)}
+.layout{display:grid;gap:16px;padding-bottom:24px}
+@media (min-width:900px){.layout{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}#detail{position:sticky;top:16px}}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+h2{margin:0;font-size:1.35rem;line-height:1.15;font-weight:700}
+small{color:var(--mu);font-size:.8rem}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.controls label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}
+input[type=number],#vol,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:42px}
+input[type=number],#vol{width:96px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button,.chips button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:0;padding:0 12px;min-height:42px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--ln)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sf)}
+button:focus-visible,input:focus-visible,select:focus-visible,.dot:focus-visible{outline:3px solid var(--fil);outline-offset:2px}
+.sliders{display:grid;gap:10px;margin:0 0 14px;padding:12px;background:var(--bg);border-radius:10px}
+.sliders label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:.9rem}
+.sliders input{grid-column:1/-1;width:100%;accent-color:var(--fil)}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.src{margin:2px 0 0;color:var(--mu);font-size:.88rem}
+.badge{flex:none;border-radius:99px;padding:3px 12px;font-size:.85rem;font-weight:600;color:var(--on);background:var(--mu)}
+.badge.esp{background:var(--esp)}.badge.fil{background:var(--fil)}.badge.both{background:linear-gradient(90deg,var(--fil) 50%,var(--esp) 50%)}
+.grams{border-block:1px solid var(--ln);margin-bottom:14px}
+.grow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0}
+.grow+.grow{border-top:1px solid var(--ln)}
+.grow b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stats div{background:var(--bg);border-radius:10px;padding:10px}
+.stats b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.gwrap{padding:0 12px;margin-bottom:6px}
+.gauge{position:relative;height:14px;background:var(--bg);border-radius:7px}
+.band{position:absolute;top:0;bottom:0;background:rgba(var(--fil-rgb),.28);border-radius:7px}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mu)}
+.mk{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--sf)}
+.scale{position:relative;height:20px;margin-top:8px;font-size:.78rem;color:var(--mu)}
+.scale span{position:absolute;transform:translateX(-50%)}
+.tdsnote{margin:0 0 16px;font-size:.85rem;color:var(--mu)}
+.bar{display:grid;grid-template-columns:70px 1fr 42px;gap:8px;align-items:center;font-size:.88rem;margin-bottom:6px}
+.bar span:first-child{color:var(--mu)}
+.bar div{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+.bar i.esp{background:var(--esp)}.bar i.fil{background:var(--fil)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{margin:14px 0 0;font-size:.92rem}
+.alert{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:.9rem}
+.alert.ok{background:var(--okbg);color:var(--ok)}.alert.w{background:var(--wbg);color:var(--w)}.alert.b{background:var(--bbg);color:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{border:1px solid var(--ln);border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+ul{list-style:none;margin:0 0 16px;padding:0}
+.rec{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ln);border-left:5px solid var(--mu);padding:10px 8px 10px 12px;min-height:56px;cursor:pointer}
+.rec.esp{border-left-color:var(--esp)}.rec.fil{border-left-color:var(--fil)}
+.rec.both{border-left-color:transparent;border-image:linear-gradient(var(--fil) 50%,var(--esp) 50%) 1}
+.rec:hover{background:var(--sf)}
+.rec[aria-pressed=true]{background:var(--sf);box-shadow:inset 0 0 0 2px var(--ink)}
+.nm{font-weight:600;display:grid}.nm small{font-weight:400}
+.gk{font-size:.8rem;color:var(--mu);text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}
+.tv{text-align:right;min-width:42px}.tv b{display:block;font-size:1.2rem;line-height:1;font-variant-numeric:tabular-nums}
+#map{width:100%;height:auto;display:block}
+#map text{fill:var(--mu);font:10px "Instrument Sans",sans-serif}
+#map text.lbl{fill:var(--ink);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--sf);stroke-width:3px}
+.dot{stroke:var(--sf);stroke-width:1.5;cursor:pointer}
+.dot.esp{fill:var(--esp)}.dot.fil{fill:var(--fil)}.dot.both{fill:url(#gb)}.dot.x{fill:var(--mu)}
+.dot.sel{stroke:var(--ink);stroke-width:2.5}
+.legend{margin:8px 0 0;font-size:.85rem;color:var(--mu)}
+footer{padding:8px 0 40px;color:var(--mu);font-size:.88rem}
+footer p{max-width:75ch;margin:0 0 10px}
+footer a{color:var(--fil)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ln);margin:0 0 16px}
+.tabs button{font:inherit;font-weight:600;color:var(--mu);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:0 14px;min-height:46px;white-space:nowrap;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0ea5e9}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:500;font-size:.8rem}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.form label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}
+.form input,.form select{width:100%}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Dose your brew water</h1>
+<p class="lede">Choose a recipe, enter your volume, and get the grams of Epsom salt and bicarbonate to add to distilled water. Each water is rated for espresso and filter, with the TDS you should expect.</p>
+</header>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="pick" aria-selected="true">Recipe picker</button><button type="button" role="tab" data-tab="chart" aria-selected="false">Recipe chart</button></div>
+<div class="controls panel">
+<label>Water volume<input id="vol" type="text" inputmode="decimal" autocomplete="off" value="5"></label>
+<label>Unit<select id="unit"><option value="L">Litres</option><option value="gal">US gallons</option></select></label>
+<label>Buffer<span class="seg" role="group" aria-label="Buffer salt"><button type="button" data-buf="soda" aria-pressed="true">Baking soda</button><button type="button" data-buf="pot" aria-pressed="false">Potassium bicarb.</button></span></label>
+</div>
+<main class="layout" id="v-pick">
+<section id="detail" class="panel" aria-label="Recipe details">
+<div id="out" aria-live="polite"></div>
+</section>
+<section>
+<div class="chips" role="group" aria-label="Filter recipes">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="espresso" aria-pressed="false">Espresso</button>
+<button type="button" data-f="filter" aria-pressed="false">Filter</button>
+<button type="button" data-f="both" aria-pressed="false">Both</button>
+</div>
+<ul id="list"></ul>
+<div class="panel">
+<h2>Where the recipes sit</h2>
+<svg id="map" viewBox="0 0 320 226" role="img" aria-label="Map of recipes by hardness and alkalinity"></svg>
+<p class="legend">Teal shading marks the filter sweet spot, brown the espresso one, and overlap works for both. Tap a dot to open that recipe.</p>
+</div>
+</section>
+</main>
+<section id="v-chart" class="panel" hidden><h2>Recipe chart</h2><p class="src">Every recipe for the volume and buffer above.</p><div class="tblwrap"><table id="tbl"></table></div></section>
+<footer>
+<p>Use distilled or RO/DI water as the base. Dissolve the salts, shake, and let the water rest for 5 to 10 minutes. Use Epsom salt (MgSO₄·7H₂O) and plain baking soda, not baking powder.</p>
+<p>Expected TDS is the weight of dissolved ions per litre: magnesium, sulfate and the bicarbonate salt. Meters read conductivity, so a pen can show a different number, and TDS meters aren’t built to read concentrates. The espresso and filter ratings are rules of thumb drawn from the published ranges below, not taste verdicts. GH and KH are in ppm as CaCO₃.</p>
+<p>Sources: <a href="https://www.baristahustle.com/diy-water-recipes-the-world-in-two-bottles/">Barista Hustle, DIY water recipes</a> and <a href="https://espressoaf.com/guides/water.html">Espresso Aficionados water guide</a>. Always check your machine maker’s water guidance before running remineralised water through a boiler.</p>
+</footer>
+</div>
+<script>
+const EPSOM=2.463,SODA=1.679,POT=2.0,TG=1.2026,GAL=3.785;
+const R=[
+{id:"t28f",name:"TwentyEight Filter",src:"TwentyEight",use:"filter",g5:[1,0],stated:"90–100 ppm",note:"Epsom salt only: 1 g per 5 L. A soft, simple filter water with no added buffer."},
+{id:"t28e",name:"TwentyEight Espresso",src:"TwentyEight",use:"espresso",g5:[.55,.25],stated:"70–80 ppm",sn:"That figure lines up with GH plus KH (about 75) rather than dissolved-ion TDS.",note:"0.55 g Epsom salt and 0.25 g baking soda per 5 L."},
+{id:"pgf",name:"Matt Perger Filter",src:"Matt Perger",use:"filter",g5:[.98,.34],note:"0.98 g Epsom salt, then 0.34 g baking soda, in 5 L of distilled water. It matches the Barista Hustle original recipe.",sn:""},
+{id:"pge",name:"Matt Perger Espresso",src:"Matt Perger",use:"espresso",g5:[.74,.5],note:"0.74 g Epsom salt and 0.50 g of buffer per 5 L. The recipe text I was given stopped at 0.50 g, so baking soda is assumed, as in the filter recipe. Espresso Aficionados leave Rao and Perger style waters out of their guide, citing possible boiler effects."},
+{id:"bhmel",name:"Melbourne (Barista Hustle)",src:"Barista Hustle",use:"filter",gh:23.7,kh:11.5,note:"A close match for Melbourne tap water: very soft. Suggested for long filter brews and cuppings, and for dark espresso roasts that need little help extracting."},
+{id:"holy",name:"Holy Water",src:"Strivefortone, via Espresso Aficionados",use:"filter",gh:62,kh:23,note:"Soft water reported as excellent for filter and acceptable for espresso. Originally dosed with potassium bicarbonate."},
+{id:"melaf",name:"Melbourne (Espresso Aficionados)",src:"Strivefortone, via Espresso Aficionados",use:"both",gh:49.5,kh:20.2,note:"Soft general-purpose water that works well for espresso and filter, though it struggled with some other roasters’ coffees."},
+{id:"wbrc",name:"World Brewers Cup Budapest",src:"Barista Hustle",use:"filter",gh:51.2,kh:40.1,note:"The target range for the Budapest World Brewers Cup. There the hardness includes calcium, so this magnesium-only version tastes different."},
+{id:"sca",name:"SCA standard",src:"Barista Hustle",use:"both",gh:68.6,kh:40.1,note:"From the SCAA 2009 handbook. The spec allows GH from 17 to 85 with KH held near 40."},
+{id:"bho",name:"Barista Hustle Original (#4)",src:"Barista Hustle",use:"both",gh:80.7,kh:40.1,note:"The recipe that started it all. A dependable general-purpose water for both methods."},
+{id:"rao",name:"Rao",src:"Barista Hustle",use:"filter",gh:75.7,kh:50.1,note:"Close to Scott Rao’s recommended water: slightly more hardness and buffer than the SCA recipe."},
+{id:"hendon",name:"Hendon",src:"Barista Hustle and Espresso Aficionados",use:"espresso",gh:99.9,kh:30.8,note:"Near the centre of Barista Hustle’s ideal brew zone. Reported to work very well for espresso but to over-extract filter."},
+{id:"pretty",name:"Pretty Hard",src:"Barista Hustle",use:"espresso",gh:126.1,kh:35.1,note:"Better for espresso or short filter brews. It pulls a lot out of the coffee, so the brew recipe needs adjusting."},
+{id:"hard",name:"Hard dot AF",src:"Barista Hustle",use:"extreme",gh:176.8,kh:45.2,note:"Minerals pushed to the limit. Brew parameters would need to change a lot, and it is far above the hardness ceiling for espresso machines."},
+{id:"tww",name:"TWW Espresso Inspired",src:"Espresso Aficionados",use:"espresso",gh:160,kh:67.5,note:"Copies the hardness and alkalinity of a commercial espresso blend. In one dial-in test it removed the sourness that softer waters left. Originally uses potassium bicarbonate."},
+{id:"pav",name:"RPavlis",src:"Espresso Aficionados",use:"espresso",gh:0,kh:50,note:"Bicarbonate only. Scale-free and very forgiving, working anywhere from 50 to 100 KH. Tastes odd with long-ratio filter. Originally uses potassium bicarbonate."},
+{id:"f29",name:"Fam’s 29th Wave",src:"Espresso Aficionados",use:"espresso",gh:20,kh:90,note:"High-buffer water for light-roast espresso. The gentler of Fam’s two waves."},
+{id:"f69",name:"Fam’s 69th Wave",src:"Espresso Aficionados",use:"espresso",gh:60,kh:90,note:"Holy Water’s hardness with extra buffer for short espresso volumes. Can taste harsh with high-clarity burrs."}
+];
+R.forEach(r=>{if(r.g5){r.gh=r.g5[0]*200/EPSOM;r.kh=r.g5[1]*200/SODA}});
+R.sort((a,b)=>a.name.localeCompare(b.name,"en"));
+const U={espresso:["Espresso","esp"],filter:["Filter","fil"],both:["Both","both"],extreme:["Experimental","x"]};
+const st={id:"t28e",vol:5,unit:"L",buf:"soda",f:"all",cgh:80,ckh:40};
+const $=s=>document.querySelector(s);
+const trap=(x,a,b,c,d)=>x<=a||x>=d?0:x<b?(x-a)/(b-a):x<=c?1:(d-x)/(d-c);
+const fit=(gh,kh)=>({esp:Math.sqrt(trap(gh,-20,30,120,180)*trap(kh,10,30,90,130)),fil:Math.sqrt(trap(gh,5,40,80,115)*trap(kh,-15,10,45,70))});
+const cur=()=>st.id==="custom"?{id:"custom",name:"Custom mix",src:"Your own hardness and alkalinity",gh:st.cgh,kh:st.ckh,note:"Drag the sliders to design your own water. The ratings and TDS update as you go."}:R.find(r=>r.id===st.id);
+const kf=()=>st.buf==="soda"?SODA:POT;
+const tdsOf=(gh,kh)=>gh*TG+kh*kf();
+const n1=x=>String(Math.round(x*10)/10);
+const gs=x=>Math.max(0,x).toFixed(3)+" g";
+function useOf(r,f){if(r.use)return r.use;if(f.esp<.5&&f.fil<.5)return"extreme";if(Math.abs(f.esp-f.fil)<.15)return"both";return f.esp>f.fil?"espresso":"filter"}
+function safety(gh,tds){
+if(gh>150)return["b","Very hard: GH above 150 carries a high scale risk in espresso boilers and kettles."];
+if(gh>100)return["w","Above the roughly 100 GH ceiling Espresso Aficionados suggest for espresso machines. Fine in a kettle you descale, but check your machine maker’s guidance."];
+if(tds<50)return["w","Very low mineral content. Near-pure water can corrode boilers, so it suits a kettle better than a machine."];
+return["ok","GH is at or below about 100, the ceiling Espresso Aficionados suggest for espresso machines."]}
+function render(){
+const r=cur(),f=fit(r.gh,r.kh),use=useOf(r,f),L=(st.vol||0)*(st.unit==="gal"?GAL:1);
+const ep=r.gh*EPSOM*L/1000,bi=r.kh*kf()*L/1000,tds=tdsOf(r.gh,r.kh),[sk,sm]=safety(r.gh,tds);
+const [ul,uc]=U[use],p=v=>Math.min(100,v/3),pc=v=>Math.round(v*100);
+const tiny=Math.min(...[ep,bi].filter(x=>x>0))<.2;
+
+$("#out").innerHTML=`<div class="head"><div><h2>${r.name}</h2><p class="src">${r.src}</p></div><span class="badge ${uc}">${ul}</span></div>
+<div class="grams">
+<div class="grow"><span>Epsom salt <small>MgSO₄·7H₂O</small></span><b>${gs(ep)}</b></div>
+<div class="grow"><span>${st.buf==="soda"?"Baking soda <small>NaHCO₃</small>":"Potassium bicarbonate <small>KHCO₃</small>"}</span><b>${gs(bi)}</b></div>
+<div class="grow"><span>Distilled or RO/DI water</span><b>to ${st.vol||0} ${st.unit==="gal"?"gal":"L"}</b></div>
+</div>
+${tiny?`<p class="tdsnote">These amounts are tiny. Mix a larger batch if your scale reads only to 0.1 g.</p>`:""}
+<div class="stats"><div><small>Hardness GH</small><b>${n1(r.gh)}</b></div><div><small>Alkalinity KH</small><b>${n1(r.kh)}</b></div><div><small>Expected TDS</small><b>${Math.round(tds)}</b></div></div>
+<div class="gwrap"><div class="gauge"><div class="band" style="left:${p(75)}%;width:${p(250)-p(75)}%"></div><div class="tick" style="left:50%"></div><div class="mk" style="left:${p(tds)}%"></div></div>
+<div class="scale"><span style="left:0">0</span><span style="left:25%">75</span><span style="left:50%">150</span><span style="left:83.3%">250</span><span style="left:100%">300 ppm</span></div></div>
+<p class="tdsnote">The shaded band is the SCA acceptable TDS range, 75 to 250, with 150 as its target.</p>
+<div class="bar"><span>Espresso</span><div><i class="esp" style="width:${pc(f.esp)}%"></i></div><em>${pc(f.esp)}%</em></div>
+<div class="bar"><span>Filter</span><div><i class="fil" style="width:${pc(f.fil)}%"></i></div><em>${pc(f.fil)}%</em></div>
+<p class="note">${r.note}</p>
+${r.stated?`<p class="note">The source quotes ${r.stated}. ${r.sn||""}</p>`:""}
+<div class="alert ${sk}">${sm}</div>`;
+
+document.querySelectorAll("[data-buf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.buf===st.buf));
+document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===st.f));
+renderList();drawMap();renderChart()}
+function renderList(){
+const show=r=>st.f==="all"||(st.f==="both"?r.use==="both":r.use===st.f||r.use==="both");
+const rows=R.filter(show);
+$("#list").innerHTML=rows.map(r=>{const c=U[useOf(r,fit(r.gh,r.kh))][1];
+return`<li><button type="button" class="rec ${c}" data-id="${r.id}" aria-pressed="${r.id===st.id}"><span class="nm">${r.name}<small>${r.src}</small></span><span class="gk">GH ${n1(r.gh)}<br>KH ${n1(r.kh)}</span><span class="tv"><b>${Math.round(tdsOf(r.gh,r.kh))}</b><small>TDS</small></span></button></li>`}).join("")}
+function drawMap(){
+const X=g=>36+g/200*274,Y=k=>192-k/100*180;
+let s=`<defs><linearGradient id="gb"><stop offset="50%" style="stop-color:var(--fil)"/><stop offset="50%" style="stop-color:var(--esp)"/></linearGradient></defs>`;
+for(let g=0;g<200;g+=10)for(let k=0;k<100;k+=5){const f=fit(g+5,k+2.5),a=`x="${X(g)}" y="${Y(k+5)}" width="${X(10)-X(0)}" height="${Y(k)-Y(k+5)}"`;
+if(f.fil>.05)s+=`<rect ${a} style="fill:rgba(var(--fil-rgb),${(f.fil*.5).toFixed(2)})"/>`;
+if(f.esp>.05)s+=`<rect ${a} style="fill:rgba(var(--esp-rgb),${(f.esp*.5).toFixed(2)})"/>`}
+for(let g=0;g<=200;g+=50)s+=`<text x="${X(g)}" y="206" text-anchor="middle">${g}</text>`;
+for(let k=0;k<=100;k+=25)s+=`<text x="30" y="${Y(k)+3}" text-anchor="end">${k}</text>`;
+s+=`<text x="${X(100)}" y="222" text-anchor="middle">Hardness GH (ppm as CaCO₃)</text><text x="8" y="108" transform="rotate(-90 8 108)" text-anchor="middle">Alkalinity KH</text>`;
+const pts=R.concat(st.id==="custom"?[{id:"custom",name:"Custom mix",gh:st.cgh,kh:st.ckh}]:[]);let lab="";
+pts.forEach(r=>{const c=U[useOf(r,fit(r.gh,r.kh))][1],sel=r.id===st.id;
+s+=`<circle class="dot ${c}${sel?" sel":""}" cx="${X(r.gh)}" cy="${Y(r.kh)}" r="${sel?7:4.5}" tabindex="0" role="button" aria-label="${r.name}" data-id="${r.id}"/>`;
+if(sel)lab=`<text class="lbl" x="${X(r.gh)+(r.gh>120?-10:10)}" y="${Y(r.kh)-8}" text-anchor="${r.gh>120?"end":"start"}">${r.name}</text>`});
+$("#map").innerHTML=s+lab}
+function pick(id){st.id=id;render();if(innerWidth<900)$("#detail").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
+$("#map").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
+$("#map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const b=e.target.closest("[data-id]");if(b){e.preventDefault();pick(b.dataset.id)}}});
+document.querySelectorAll("[data-buf]").forEach(b=>b.addEventListener("click",()=>{st.buf=b.dataset.buf;render()}));
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{st.f=b.dataset.f;render()}));
+$("#vol").addEventListener("input",e=>{st.vol=parseFloat(e.target.value.replace(",","."))||0;render()});
+$("#unit").addEventListener("change",e=>{st.unit=e.target.value;render()});
+const vL=()=>(st.vol||0)*(st.unit==="gal"?GAL:1);
+function renderChart(){const L=vL();$("#tbl").innerHTML=`<tr><th>Recipe</th><th>Use</th><th>Epsom salt g</th><th>${st.buf==="soda"?"Baking soda":"Potassium bicarb."} g</th><th>TDS</th><th>GH</th><th>KH</th></tr>`+R.map(r=>`<tr><td>${r.name}</td><td>${U[useOf(r,fit(r.gh,r.kh))][0]}</td><td>${(r.gh*EPSOM*L/1000).toFixed(3)}</td><td>${(r.kh*kf()*L/1000).toFixed(3)}</td><td>${Math.round(tdsOf(r.gh,r.kh))}</td><td>${n1(r.gh)}</td><td>${n1(r.kh)}</td></tr>`).join("")}
+function tab(t){["pick","chart"].forEach(k=>{$("#v-"+k).hidden=k!==t});document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+render();
+</script>
+</body>
+</html>
